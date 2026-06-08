@@ -1,0 +1,27 @@
+image:
+  repository: loghive-injector
+  tag: latest
+  pullPolicy: Never
+
+service:
+  type: ClusterIP
+  port: 8001
+
+statefulsets:
+  strong: loghive-mongo-strong
+  eventual: loghive-mongo-eventual
+
+mongoContainer: mongodb
+
+ingress:
+  enabled: true
+  prefix: /inject
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+

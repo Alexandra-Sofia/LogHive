@@ -1,0 +1,7 @@
+apiVersion: v2
+name: loghive-ui
+description: Loghive React dashboard served via nginx.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+

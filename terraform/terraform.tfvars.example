@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and adjust as needed.
+
+cluster_name = "loghive"
+namespace    = "loghive"
+

@@ -1,0 +1,42 @@
+replicaCount: 2
+
+image:
+  repository: loghive-api
+  tag: latest
+  pullPolicy: Never    # kind uses locally loaded images
+
+service:
+  type: ClusterIP
+  port: 8000
+
+mongo:
+  strongUri: "mongodb://loghive-mongo-strong-0.loghive-mongo-strong-headless.loghive.svc.cluster.local:27017,loghive-mongo-strong-1.loghive-mongo-strong-headless.loghive.svc.cluster.local:27017,loghive-mongo-strong-2.loghive-mongo-strong-headless.loghive.svc.cluster.local:27017/?replicaSet=rs-strong"
+  eventualUri: "mongodb://loghive-mongo-eventual-0.loghive-mongo-eventual-headless.loghive.svc.cluster.local:27017,loghive-mongo-eventual-1.loghive-mongo-eventual-headless.loghive.svc.cluster.local:27017,loghive-mongo-eventual-2.loghive-mongo-eventual-headless.loghive.svc.cluster.local:27017/?replicaSet=rs-eventual"
+  dbName: loghive
+
+ingress:
+  enabled: true
+  prefix: /api
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 10
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 20
+  periodSeconds: 30
+

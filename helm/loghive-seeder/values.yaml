@@ -1,0 +1,22 @@
+image:
+  repository: loghive-seeder
+  tag: latest
+  pullPolicy: Never
+
+mongo:
+  strongUri: "mongodb://loghive-mongo-strong-0.loghive-mongo-strong-headless.loghive.svc.cluster.local:27017,loghive-mongo-strong-1.loghive-mongo-strong-headless.loghive.svc.cluster.local:27017,loghive-mongo-strong-2.loghive-mongo-strong-headless.loghive.svc.cluster.local:27017/?replicaSet=rs-strong"
+  eventualUri: "mongodb://loghive-mongo-eventual-0.loghive-mongo-eventual-headless.loghive.svc.cluster.local:27017,loghive-mongo-eventual-1.loghive-mongo-eventual-headless.loghive.svc.cluster.local:27017,loghive-mongo-eventual-2.loghive-mongo-eventual-headless.loghive.svc.cluster.local:27017/?replicaSet=rs-eventual"
+  dbName: loghive
+
+seeder:
+  nLogs: 50000
+  nAdmins: 500
+  extraVoteFrac: "0.20"
+  adminCap: 200
+  seed: 42
+  mode: fail
+  batchSize: 5000
+
+# Number of retries before the Job is marked as failed
+backoffLimit: 2
+

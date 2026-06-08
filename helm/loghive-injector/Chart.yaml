@@ -1,0 +1,7 @@
+apiVersion: v2
+name: loghive-injector
+description: Loghive fault injection service with Kubernetes RBAC.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+

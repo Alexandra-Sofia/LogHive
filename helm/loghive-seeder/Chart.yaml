@@ -1,0 +1,7 @@
+apiVersion: v2
+name: loghive-seeder
+description: Loghive one-shot Kubernetes Job that populates both MongoDB replica sets with synthetic log data.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+

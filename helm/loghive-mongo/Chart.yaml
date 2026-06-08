@@ -1,0 +1,17 @@
+apiVersion: v2
+name: loghive-mongo
+description: MongoDB replica set for Loghive — deploys two StatefulSets (strong and eventual tiers).
+type: application
+version: 1.0.0
+appVersion: "7.0"
+
+dependencies:
+  - name: mongodb
+    version: "15.6.x"
+    repository: "https://charts.bitnami.com/bitnami"
+    alias: mongoStrong
+  - name: mongodb
+    version: "15.6.x"
+    repository: "https://charts.bitnami.com/bitnami"
+    alias: mongoEventual
+

@@ -1,0 +1,115 @@
+# ── SHARED ──────────────────────────────────────────────────────────────────
+namespace: loghive
+dbName: loghive
+replicaCount: 3
+storageClass: standard   # kind default; change to standard-rwo on GKE, gp2 on EKS
+
+# ── STRONG REPLICA SET ───────────────────────────────────────────────────────
+# writeConcern: majority / readConcern: majority
+# Receives: CRITICAL and WARNING logs
+mongoStrong:
+  nameOverride: loghive-mongo-strong
+  fullnameOverride: loghive-mongo-strong
+
+  architecture: replicaset
+  replicaCount: 3
+
+  auth:
+    enabled: false
+
+  replicaSetName: rs-strong
+
+  persistence:
+    enabled: true
+    size: 2Gi
+    storageClass: standard
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  podAntiAffinityPreset: soft
+
+  # iproute2 for tc netem fault injection
+  initContainers:
+    - name: install-iproute2
+      image: python:3.12-slim
+      command:
+        - sh
+        - -c
+        - apt-get update && apt-get install -y iproute2 && cp /sbin/tc /shared/tc
+      volumeMounts:
+        - name: shared-bin
+          mountPath: /shared
+
+  extraVolumes:
+    - name: shared-bin
+      emptyDir: {}
+
+  extraVolumeMounts:
+    - name: shared-bin
+      mountPath: /usr/local/sbin/tc-injected
+
+  service:
+    nameOverride: loghive-mongo-strong
+    type: ClusterIP
+    port: 27017
+
+# ── EVENTUAL REPLICA SET ─────────────────────────────────────────────────────
+# writeConcern: 1 / readConcern: local
+# Receives: INFO and DEBUG logs
+mongoEventual:
+  nameOverride: loghive-mongo-eventual
+  fullnameOverride: loghive-mongo-eventual
+
+  architecture: replicaset
+  replicaCount: 3
+
+  auth:
+    enabled: false
+
+  replicaSetName: rs-eventual
+
+  persistence:
+    enabled: true
+    size: 4Gi        # larger — receives ~80% of log volume
+    storageClass: standard
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  podAntiAffinityPreset: soft
+
+  initContainers:
+    - name: install-iproute2
+      image: python:3.12-slim
+      command:
+        - sh
+        - -c
+        - apt-get update && apt-get install -y iproute2 && cp /sbin/tc /shared/tc
+      volumeMounts:
+        - name: shared-bin
+          mountPath: /shared
+
+  extraVolumes:
+    - name: shared-bin
+      emptyDir: {}
+
+  extraVolumeMounts:
+    - name: shared-bin
+      mountPath: /usr/local/sbin/tc-injected
+
+  service:
+    nameOverride: loghive-mongo-eventual
+    type: ClusterIP
+    port: 27017
+

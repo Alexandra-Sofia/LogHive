@@ -1,0 +1,48 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: loghive-seeder
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: loghive-seeder
+spec:
+  backoffLimit: {{ .Values.backoffLimit }}
+  template:
+    metadata:
+      labels:
+        app: loghive-seeder
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: seeder
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: MONGO_URI_STRONG
+              value: "{{ .Values.mongo.strongUri }}"
+            - name: MONGO_URI_EVENTUAL
+              value: "{{ .Values.mongo.eventualUri }}"
+            - name: MONGO_DB
+              value: "{{ .Values.mongo.dbName }}"
+            - name: N_LOGS
+              value: "{{ .Values.seeder.nLogs }}"
+            - name: N_ADMINS
+              value: "{{ .Values.seeder.nAdmins }}"
+            - name: EXTRA_VOTE_FRAC
+              value: "{{ .Values.seeder.extraVoteFrac }}"
+            - name: ADMIN_CAP
+              value: "{{ .Values.seeder.adminCap }}"
+            - name: SEED
+              value: "{{ .Values.seeder.seed }}"
+            - name: MODE
+              value: "{{ .Values.seeder.mode }}"
+            - name: BATCH_SIZE
+              value: "{{ .Values.seeder.batchSize }}"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
