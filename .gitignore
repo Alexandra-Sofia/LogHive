@@ -1,0 +1,21 @@
+# Binaries downloaded locally
+kind
+kubectl
+
+# Report drafts
+*.docx
+files.zip
+
+# Helm chart dependencies
+helm/*/charts/
+helm/*/Chart.lock
+
+# Terraform state and cache
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate*
+terraform/loghive-config
+terraform/traefik-dashboard.tf.disabled
+
+# IDE
+.idea/

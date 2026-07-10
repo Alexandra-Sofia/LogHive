@@ -30,17 +30,6 @@ resource "helm_release" "traefik" {
     value = "true"
   }
 
-  # Expose dashboard via NodePort — maps to host port 8090
-  set {
-    name  = "ports.traefik.expose.default"
-    value = "true"
-  }
-
-  set {
-    name  = "ports.traefik.nodePort"
-    value = "30090"
-  }
-
   # Allow dashboard access without authentication in dev
   set {
     name  = "api.insecure"

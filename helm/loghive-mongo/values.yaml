@@ -11,8 +11,16 @@ mongoStrong:
   nameOverride: loghive-mongo-strong
   fullnameOverride: loghive-mongo-strong
 
+  image:
+    registry: docker.io
+    repository: bitnamilegacy/mongodb
+    tag: 7.0.14-debian-12-r3
+
   architecture: replicaset
   replicaCount: 3
+
+  arbiter:
+    enabled: false
 
   auth:
     enabled: false
@@ -66,8 +74,16 @@ mongoEventual:
   nameOverride: loghive-mongo-eventual
   fullnameOverride: loghive-mongo-eventual
 
+  image:
+    registry: docker.io
+    repository: bitnamilegacy/mongodb
+    tag: 7.0.14-debian-12-r3
+
   architecture: replicaset
   replicaCount: 3
+
+  arbiter:
+    enabled: false
 
   auth:
     enabled: false

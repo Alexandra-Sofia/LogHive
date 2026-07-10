@@ -49,7 +49,6 @@ export default function App() {
 
       <footer className="app-footer">
         <span>LOGHIVE v1.0.0</span>
-        <span>M125 · CLOUD COMPUTING · UNIVERSITY OF ATHENS</span>
         <span>kind + terraform + helm</span>
       </footer>
     </div>
